@@ -1,6 +1,6 @@
 {
   "name": "@miyax/validatorjs",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "description": "Miyax Validator JS - A powerful JavaScript validation library inspired by Laravel Validation Rules",
   "type": "module",
   "main": "dist/index.js",
