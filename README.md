@@ -1,13 +1,17 @@
+> 📖 **[Leer en Español](README-ES.md)**
+
+
 # @miyax/validatorjs
 
-Una librería de validación JavaScript potente y flexible, inspirada en las reglas de [validación de Laravel](https://laravel.com/docs/12.x/validation#available-validation-rules).
+A powerful and flexible JavaScript validation library inspired by [Laravel Validation Rules](https://laravel.com/docs/12.x/validation#available-validation-rules).
+
 
 [![NPM Version](https://img.shields.io/npm/v/@miyax/validatorjs.svg)](https://www.npmjs.com/package/@miyax/validatorjs)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Size](https://img.shields.io/bundlephobia/minzip/miyax-validator-js.svg)](https://bundlephobia.com/result?p=miyax-validator-js)
+[![Size](https://img.shields.io/bundlephobia/minzip/@miyax/validatorjs.svg)](https://bundlephobia.com/result?p=@miyax/validatorjs)
 [![Stars](https://img.shields.io/github/stars/xerifandtomas/miyax-validatorjs.svg?style=social)](https://github.com/xerifandtomas/miyax-validatorjs)
 
-## 📦 Instalación
+## 📦 Installation
 
 ```bash
 npm install @miyax/validatorjs
@@ -17,20 +21,20 @@ npm install @miyax/validatorjs
 yarn add @miyax/validatorjs
 ```
 
-## 🚀 Ejemplo de Uso
+## 🚀 Usage Example
 
 ```javascript
 import { validate } from '@miyax/validatorjs';
 
-// Datos del formulario
+// Form data
 const userData = {
-  name: 'Juan Pérez',
-  email: 'juan@example.com',
+  name: 'John Doe',
+  email: 'john@example.com',
   age: 28,
-  password: 'miPassword123'
+  password: 'myPassword123'
 };
 
-// Reglas de validación
+// Validation rules
 const rules = {
   name: 'required|string|min:2|max:50',
   email: 'required|email',
@@ -38,101 +42,101 @@ const rules = {
   password: 'required|string|min:8'
 };
 
-// Validar
+// Validate
 const result = validate(userData, rules);
 
 if (result.valid) {
-  console.log('✅ Usuario válido');
+  console.log('✅ Valid user');
 } else {
-  console.log('❌ Errores encontrados:');
+  console.log('❌ Errors found:');
   result.errors.forEach(error => {
     console.log(`  • ${error.field}: ${error.message}`);
   });
 }
 ```
 
-## 📋 Reglas Implementadas
+## 📋 Implemented Rules
 
-### Reglas de Texto
-- `alpha` - Solo letras (a-zA-Z)
-- `alpha_num` - Letras y números
-- `alpha_dash` - Letras, números, guiones y guiones bajos
-- `ascii` - Solo caracteres ASCII
-- `email` - Email válido
-- `json` - JSON válido
-- `lowercase` - Solo minúsculas
-- `uppercase` - Solo mayúsculas
-- `string` - Debe ser string
-- `url` - URL válida
-- `uuid` - UUID válido
-- `hex_color` - Color hexadecimal
-- `starts_with:value` - Comienza con valor
-- `ends_with:value` - Termina con valor
-- `doesnt_start_with:value` - No comienza con valor
-- `doesnt_end_with:value` - No termina con valor
-- `regex:pattern` - Coincide con expresión regular
-- `not_regex:pattern` - No coincide con expresión regular
+### String Rules
+- `alpha` - Letters only (a-zA-Z)
+- `alpha_num` - Letters and numbers
+- `alpha_dash` - Letters, numbers, hyphens and underscores
+- `ascii` - ASCII characters only
+- `email` - Valid email
+- `json` - Valid JSON
+- `lowercase` - Lowercase only
+- `uppercase` - Uppercase only
+- `string` - Must be string
+- `url` - Valid URL
+- `uuid` - Valid UUID
+- `hex_color` - Hexadecimal color
+- `starts_with:value` - Starts with value
+- `ends_with:value` - Ends with value
+- `doesnt_start_with:value` - Doesn't start with value
+- `doesnt_end_with:value` - Doesn't end with value
+- `regex:pattern` - Matches regular expression
+- `not_regex:pattern` - Doesn't match regular expression
 
-### Reglas Numéricas
-- `numeric` - Número válido
-- `integer` - Número entero
-- `decimal:min,max` - Decimales (min-max lugares)
-- `digits:value` - Exactamente N dígitos
-- `digits_between:min,max` - Entre min y max dígitos
-- `min_digits:value` - Mínimo N dígitos
-- `max_digits:value` - Máximo N dígitos
-- `multiple_of:value` - Múltiplo de valor
-- `greater_than:value` - Mayor que valor
-- `greater_than_or_equal:value` - Mayor o igual que valor
-- `less_than:value` - Menor que valor
-- `less_than_or_equal:value` - Menor o igual que valor
+### Numeric Rules
+- `numeric` - Valid number
+- `integer` - Integer number
+- `decimal:min,max` - Decimals (min-max places)
+- `digits:value` - Exactly N digits
+- `digits_between:min,max` - Between min and max digits
+- `min_digits:value` - Minimum N digits
+- `max_digits:value` - Maximum N digits
+- `multiple_of:value` - Multiple of value
+- `greater_than:value` - Greater than value
+- `greater_than_or_equal:value` - Greater than or equal to value
+- `less_than:value` - Less than value
+- `less_than_or_equal:value` - Less than or equal to value
 
-### Reglas de Arrays
-- `array` - Debe ser array
-- `distinct` - Elementos únicos
-- `contains:value` - Contiene valor
-- `doesnt_contain:value` - No contiene valor
-- `in_array:field` - Valor está en array del campo
-- `in:val1,val2,val3` - Valor está en lista
-- `not_in:val1,val2,val3` - Valor no está en lista
+### Array Rules
+- `array` - Must be array
+- `distinct` - Unique elements
+- `contains:value` - Contains value
+- `doesnt_contain:value` - Doesn't contain value
+- `in_array:field` - Value is in field array
+- `in:val1,val2,val3` - Value is in list
+- `not_in:val1,val2,val3` - Value is not in list
 
-### Reglas de Fechas
-- `date` - Fecha válida
-- `date_format:format` - Formato de fecha específico
-- `before:date` - Antes de fecha
-- `before_or_equal:date` - Antes o igual a fecha
-- `after:date` - Después de fecha
-- `after_or_equal:date` - Después o igual a fecha
-- `date_equals:date` - Igual a fecha
-- `timezone` - Zona horaria válida
+### Date Rules
+- `date` - Valid date
+- `date_format:format` - Specific date format
+- `before:date` - Before date
+- `before_or_equal:date` - Before or equal to date
+- `after:date` - After date
+- `after_or_equal:date` - After or equal to date
+- `date_equals:date` - Equal to date
+- `timezone` - Valid timezone
 
-### Reglas de Archivos
-- `file` - Debe ser archivo
-- `image` - Debe ser imagen
-- `mimes:jpg,png` - Tipos MIME permitidos
-- `mimetypes:image/*` - Categorías MIME permitidas
-- `extensions:jpg,png` - Extensiones permitidas
-- `dimensions` - Validación de dimensiones de imagen
+### File Rules
+- `file` - Must be file
+- `image` - Must be image
+- `mimes:jpg,png` - Allowed MIME types
+- `mimetypes:image/*` - Allowed MIME categories
+- `extensions:jpg,png` - Allowed extensions
+- `dimensions` - Image dimensions validation
 
-### Reglas Contextuales
-- `min:value` - Valor/tamaño mínimo
-- `max:value` - Valor/tamaño máximo
-- `between:min,max` - Entre dos valores/tamaños
-- `size:value` - Tamaño exacto
-- `same:field` - Igual a otro campo
-- `different:field` - Diferente a otro campo
+### Contextual Rules
+- `min:value` - Minimum value/size
+- `max:value` - Maximum value/size
+- `between:min,max` - Between two values/sizes
+- `size:value` - Exact size
+- `same:field` - Same as another field
+- `different:field` - Different from another field
 
-### Reglas Utilitarias
-- `required` - Campo obligatorio
-- `required_if:field,value` - Obligatorio si otro campo tiene valor
-- `filled` - No vacío (si está presente)
-- `nullable` - Permite valores null
-- `boolean` - Valor booleano
-- `present` - Debe estar presente
-- `present_if:field,value` - Presente si otro campo tiene valor
-- `missing` - No debe estar presente
-- `missing_if:field,value` - Ausente si otro campo tiene valor
-- `sometimes` - Validar solo si está presente
+### Utility Rules
+- `required` - Required field
+- `required_if:field,value` - Required if another field has value
+- `filled` - Not empty (if present)
+- `nullable` - Allows null values
+- `boolean` - Boolean value
+- `present` - Must be present
+- `present_if:field,value` - Present if another field has value
+- `missing` - Must not be present
+- `missing_if:field,value` - Missing if another field has value
+- `sometimes` - Validate only if present
 
 
 ### `Validator` Class
@@ -142,7 +146,7 @@ import { Validator } from '@miyax/validatorjs/core';
 
 const validator = new Validator();
 
-// Métodos disponibles
+// Available methods
 validator.validate(data, rules, options);
 validator.addRule(name, validatorFn, message);
 validator.setMessages(messages);
@@ -156,10 +160,10 @@ validator.fails(data, rules);
 import { createValidator } from '@miyax/validatorjs';
 
 const validator = createValidator();
-// Equivalente a: new Validator()
+// Equivalent to: new Validator()
 ```
 
-## 🚀 Ejemplos de Frameworks
+## 🚀 Framework Examples
 
 ### React
 ```jsx
@@ -186,11 +190,11 @@ function ContactForm() {
     const result = validate(formData, rules);
 
     if (result.valid) {
-      // Enviar formulario
-      console.log('Enviando...', formData);
+      // Submit form
+      console.log('Submitting...', formData);
       setErrors({});
     } else {
-      // Mostrar errores
+      // Show errors
       const errorMap = {};
       result.errors.forEach(error => {
         errorMap[error.field] = error.message;
@@ -203,15 +207,15 @@ function ContactForm() {
     <form onSubmit={handleSubmit}>
       <input
         type="text"
-        placeholder="Nombre"
+        placeholder="Name"
         value={formData.name}
         onChange={(e) => setFormData({...formData, name: e.target.value})}
       />
       {errors.name && <span className="error">{errors.name}</span>}
 
-      {/* Más campos... */}
+      {/* More fields... */}
 
-      <button type="submit">Enviar</button>
+      <button type="submit">Submit</button>
     </form>
   );
 }
@@ -229,7 +233,7 @@ function ContactForm() {
     />
     <span v-if="errors.email" class="error-text">{{ errors.email }}</span>
 
-    <button type="submit">Enviar</button>
+    <button type="submit">Submit</button>
   </form>
 </template>
 
@@ -253,11 +257,11 @@ const handleSubmit = () => {
   const result = validate(form, rules);
 
   if (result.valid) {
-    // Procesar formulario
-    console.log('Formulario válido');
+    // Process form
+    console.log('Valid form');
     errors.value = {};
   } else {
-    // Mostrar errores
+    // Show errors
     errors.value = result.errors.reduce((acc, error) => {
       acc[error.field] = error.message;
       return acc;
@@ -269,7 +273,7 @@ const handleSubmit = () => {
 
 ## 🤔 FAQ
 
-### ¿Cómo agregar mensajes en español?
+### How to add Spanish messages?
 
 ```javascript
 import { Validator } from '@miyax/validatorjs';
@@ -277,26 +281,26 @@ import { Validator } from '@miyax/validatorjs';
 const validator = new Validator();
 
 validator.setMessages({
-  required: 'El campo :attribute es obligatorio',
-  email: 'El campo :attribute debe ser un email válido',
-  min: 'El campo :attribute debe tener al menos :param caracteres',
-  max: 'El campo :attribute no puede tener más de :param caracteres'
+  required: 'The :attribute field is required',
+  email: 'The :attribute field must be a valid email',
+  min: 'The :attribute field must have at least :param characters',
+  max: 'The :attribute field cannot have more than :param characters'
 });
 ```
 
-### ¿Cómo validar formularios anidados?
+### How to validate nested forms?
 
 ```javascript
 import { validate } from '@miyax/validatorjs';
 
-// Ejemplo completo con validación de objetos anidados
+// Complete example with nested object validation
 const formData = {
   personal: {
-    firstName: 'Juan',
-    lastName: 'Pérez',
+    firstName: 'John',
+    lastName: 'Doe',
     contact: {
-      email: 'juan@example.com',
-      phone: '+34123456789'
+      email: 'john@example.com',
+      phone: '+1234567890'
     }
   },
   preferences: {
@@ -316,23 +320,23 @@ const rules = {
 
 const result = validate(formData, rules);
 
-// El resultado incluirá errores específicos con rutas completas
+// The result will include specific errors with full paths
 if (!result.valid) {
   result.errors.forEach(error => {
-    console.log(`Error en ${error.field}: ${error.message}`);
+    console.log(`Error in ${error.field}: ${error.message}`);
   });
 }
 ```
 
-### ¿Funciona con async/await?
+### Does it work with async/await?
 
 ```javascript
 async function validateAsync(data, rules) {
-  // La validación es síncrona, pero puedes usar en contexto async
+  // Validation is synchronous, but you can use it in async context
   const result = validate(data, rules);
 
   if (result.valid) {
-    // Continuar con operaciones async
+    // Continue with async operations
     await saveToDatabase(data);
   }
 
@@ -340,20 +344,20 @@ async function validateAsync(data, rules) {
 }
 ```
 
-## 🤝 Contribuir
+## 🤝 Contributing
 
-¡Las contribuciones son bienvenidas!
+Contributions are welcome!
 
-1. Fork el proyecto
-2. Crea una rama: `git checkout -b feature/nueva-regla`
-3. Commit: `git commit -m 'Agregar nueva regla de validación'`
-4. Push: `git push origin feature/nueva-regla`
-5. Abre un Pull Request
+1. Fork the project
+2. Create a branch: `git checkout -b feature/new-rule`
+3. Commit: `git commit -m 'Add new validation rule'`
+4. Push: `git push origin feature/new-rule`
+5. Open a Pull Request
 
 ---
 
 <div align="center">
 
-**🚀 ¡Hecho con ❤️ para la comunidad JavaScript!**
+**🚀 Made with ❤️ for the JavaScript community!**
 
 </div>
